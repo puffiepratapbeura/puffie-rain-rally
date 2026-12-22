@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>雨線 Rainline</title>
+<style>
+:root{--ink:#0b1013;--fog:#e4eaea;--dim:#a3b0b3;--amber:#f0ae1f;--red:#d2402a;--line:rgba(228,234,234,.2);--f:"Bahnschrift","DIN Alternate","Roboto Condensed","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:var(--ink);overflow:hidden;color:var(--fog);font-family:var(--f);-webkit-user-select:none;user-select:none;touch-action:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+[hidden]{display:none!important}
+#load{position:fixed;inset:0;background:var(--ink);display:grid;place-content:center;gap:14px;z-index:20;transition:opacity .6s}#load b{font-size:30px;font-weight:600}#load span{color:var(--dim);font-size:15px}
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,4.4vh,52px) clamp(18px,4vw,64px);background:linear-gradient(90deg,rgba(8,12,14,.90),rgba(8,12,14,.66) 34%,transparent 62%);z-index:5;overflow:auto}
+h1{font-size:clamp(52px,9.4vh,104px);font-weight:700;line-height:.95}h1 small{display:block;font-size:.24em;font-weight:400;color:var(--dim);margin-top:.55em;line-height:1.5}
+#stages{display:grid;width:min(500px,100%);margin:3vh 0}
+.stage{display:grid;grid-template-columns:86px 1fr auto;gap:18px;align-items:center;padding:13px 14px 13px 0;border-top:1px solid var(--line);transition:padding .18s,background .18s}.stage:last-child{border-bottom:1px solid var(--line)}
+.stage svg{width:86px;height:56px;overflow:visible}.stage path{fill:none;stroke:var(--dim);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.stage b{font-size:25px;font-weight:600;display:block}.stage i{font-style:normal;color:var(--dim);font-size:15px}.stage em{font-style:normal;text-align:right;font-size:15px;color:var(--dim);font-variant-numeric:tabular-nums;line-height:1.5}.stage em b{font-size:19px;color:var(--fog)}
+.stage:hover,.stage.on{background:linear-gradient(90deg,rgba(240,174,31,.17),transparent);padding-left:14px}.stage.on path{stroke:var(--amber)}
+.foot{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;font-size:15px;color:var(--dim)}.foot kbd,.keys kbd{font:inherit;color:var(--fog);border:1px solid var(--line);border-radius:3px;padding:1px 7px;margin-right:4px;background:rgba(0,0,0,.25)}
+.go{background:var(--amber);color:#17130a;font-size:21px;font-weight:700;padding:13px 30px;border-radius:3px}.go:hover{background:#ffc443}.sec{padding:12px 18px;border:1px solid var(--line);border-radius:3px;font-size:16px}.sec:hover{border-color:var(--fog)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:4;font-variant-numeric:tabular-nums;text-shadow:0 1px 8px rgba(0,0,0,.65)}
+#time{position:absolute;right:max(26px,env(safe-area-inset-right));bottom:24px;text-align:right}#time b{font-size:clamp(34px,6vh,60px);font-weight:600;line-height:1}#time div{color:var(--dim);font-size:17px;margin-top:4px}#delta{font-size:24px!important;font-weight:600;min-height:28px}
+.up{color:#74d48c!important}.dn{color:#ff8a6e!important}
+#note{position:absolute;left:50%;top:max(16px,env(safe-area-inset-top));transform:translateX(-50%);display:flex;gap:8px;align-items:flex-start}
+.n{width:92px;padding:8px 6px 6px;text-align:center;background:rgba(9,13,15,.74);border-radius:4px;transition:opacity .2s}.n svg{width:52px;height:52px}.n path{fill:none;stroke:currentColor;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.n span{display:block;font-size:19px;font-weight:600;line-height:1.2}.n u{text-decoration:none;font-size:15px;color:var(--dim)}
+.n:first-child{background:var(--amber);color:#16120a;text-shadow:none}.n:first-child.hot{background:var(--red);color:#fff}.n:first-child u{color:inherit}.n:nth-child(n+2){transform:scale(.8);transform-origin:top left}.n:nth-child(3){margin-left:-18px;opacity:.7}
+#prog{position:absolute;right:26px;top:50%;height:36vh;width:3px;transform:translateY(-60%);background:rgba(228,234,234,.28)}#prog i{position:absolute;left:-5px;width:13px;height:3px;background:var(--amber)}#prog s{position:absolute;left:-3px;width:9px;height:1px;background:var(--fog)}
+#big{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:clamp(70px,17vh,170px);font-weight:700;text-align:center;line-height:1}#msg{position:absolute;left:50%;top:27%;transform:translateX(-50%);font-size:22px;background:rgba(9,13,15,.76);padding:8px 18px;border-radius:4px;white-space:nowrap}
+#panel{position:fixed;inset:0;background:rgba(7,11,13,.72);display:grid;place-content:center;z-index:6;padding:20px;overflow:auto}#panel .in{width:min(560px,92vw)}#panel h2{font-size:46px;font-weight:700;margin-bottom:6px}#panel .sub{color:var(--dim);font-size:18px;margin-bottom:22px}
+table{width:100%;border-collapse:collapse;margin-bottom:24px;font-size:19px;font-variant-numeric:tabular-nums}td{padding:9px 0;border-top:1px solid var(--line)}td:nth-child(n+2){text-align:right}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin-bottom:24px;font-size:17px;color:var(--dim)}
+#touch{position:fixed;inset:auto 0 0 0;height:46vh;display:none;z-index:4;pointer-events:none}.touch #touch{display:block}#touch button{pointer-events:auto;position:absolute;bottom:max(18px,env(safe-area-inset-bottom));width:15vw;max-width:112px;height:21vh;background:rgba(228,234,234,.13);border-radius:6px;text-align:center;font-size:17px}#touch button:active{background:rgba(240,174,31,.42)}
+.touch #time{bottom:auto;top:14px}.touch .k{display:none}.touch #menu{background:linear-gradient(90deg,rgba(8,12,14,.92),rgba(8,12,14,.8) 60%,transparent)}
+#pbtn{position:fixed;left:14px;top:12px;z-index:5;padding:10px 14px;background:rgba(9,13,15,.6);border-radius:4px;display:none}.touch.play #pbtn{display:block}
+@media(max-height:560px){h1{font-size:40px}.stage{padding-top:6px;padding-bottom:6px}.stage svg{height:36px}#stages{margin:10px 0}.n{width:78px}.n svg{width:36px;height:36px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="load"><b>雨線</b><span id="lt">正在鋪設賽道</span></div>
+<section id="menu" hidden>
+  <h1>雨線<small>雨中林道拉力計時賽</small></h1>
+  <div><div id="stages"></div><div class="row"><button class="go" id="go">開始</button><button class="sec" id="film">車內鏡頭</button><button class="sec" id="qual"></button><button class="sec" id="snd"></button></div></div>
+  <div class="foot k"><span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd>駕駛</span><span><kbd>空白鍵</kbd>手煞車</span><span><kbd>C</kbd>視角</span><span><kbd>R</kbd>回到路上</span><span><kbd>B</kbd>畫面拆解</span></div>
+</section>
+<div id="hud" hidden><div id="note"></div><div id="big"></div><div id="msg" hidden></div><div id="prog"></div><div id="time"><div id="delta"></div><b id="clk">0:00.0</b><div id="best"></div></div></div>
+<button id="pbtn">暫停</button>
+<div id="touch"><button data-t="l" style="left:2vw">左</button><button data-t="r" style="left:19vw">右</button><button data-t="brake" style="right:19vw">煞車</button><button data-t="gas" style="right:2vw">油門</button><button data-t="hand" style="right:2vw;bottom:25vh;height:13vh">手煞</button></div>
+<div id="panel" hidden><div class="in"></div></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

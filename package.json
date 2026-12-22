@@ -1,0 +1,16 @@
+{
+  "name": "rainline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node tools/serve.mjs 5180"
+  },
+  "dependencies": { "three": "0.180.0" },
+  "devDependencies": {
+    "@rollup/plugin-node-resolve": "^16.1.0",
+    "rollup": "^4.71.1",
+    "terser": "^5.51.4"
+  }
+}
