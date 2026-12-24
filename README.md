@@ -2,13 +2,13 @@
 
 ## RAINY FOREST RALLY FROM THE COCKPIT. WET GLASS, REAL REFLECTIONS, FULL SEND.
 
-**Built by Puffie. [Play Puffie Rain Rally](https://puffie-rain-rally.vercel.app)**
+**Built by Puffie. Desi monsoon edition: Indian English UI, Hindi flavour only where it fits naturally, Left and Right stay plain English for clear pace notes. Chai break optional, wipers mandatory. [Play Puffie Rain Rally](https://puffie-rain-rally.vercel.app)**
 
 Puffie Rain Rally is an ultra realistic, complex browser rally game seen from inside the car. Race three rain soaked forest stages against the clock while water runs across the windscreen, wipers fight the storm and the cockpit reflects in the wet glass. Every tree, texture, sound and stage is generated in code and rendered in real time with Three.js.
 
 ![Cockpit view in the rain in Puffie Rain Rally](docs/shots/in-car.jpg)
 
-| Fog forest | Moor ridge | Dusk rain |
+| Foggy Jungle | Moor Ridge | Dusk Baarish |
 | --- | --- | --- |
 | ![](docs/shots/road.jpg) | ![](docs/shots/moor.jpg) | ![](docs/shots/dusk.jpg) |
 
