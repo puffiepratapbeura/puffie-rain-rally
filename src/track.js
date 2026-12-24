@@ -1,5 +1,5 @@
-// 賽道：由彎道序列積分出中心線，並提供最近點與地形高度查詢。
-// 座標：Y 向上；航向 psi=0 時朝 -Z，左轉為正。橫向距離 d 以右側為正。
+// Track: centre line integrated from a turn sequence, with nearest point and terrain height lookup.
+// Coordinates: Y up; heading psi=0 faces -Z, left turn positive. Lateral distance d is positive to the right.
 import { rng, noise2, clamp, lerp, smooth } from './math.js';
 
 export const DS = 2, HALF = 3.0;
@@ -7,9 +7,9 @@ const RAD = { 6: 150, 5: 95, 4: 62, 3: 42, 2: 27 };
 const ANG = { 6: [14, 32], 5: [24, 46], 4: [34, 66], 3: [45, 84], 2: [65, 105] };
 
 export const STAGES = [
-  { id: 'fog', name: '霧林', sub: '濕柏油，中高速彎', seed: 4127, len: 3300, forest: 0.30, tight: 0.30, dusk: 0, rain: 1.0, fog: 0.0046, autumn: 0.35 },
-  { id: 'moor', name: '荒原脊線', sub: '視野開闊，坡頂連續', seed: 902, len: 4000, forest: -0.22, tight: 0.18, dusk: 0, rain: 0.75, fog: 0.0036, autumn: 0.75 },
-  { id: 'dusk', name: '暮雨', sub: '天色將暗，路窄彎急', seed: 7331, len: 3600, forest: 0.45, tight: 0.55, dusk: 1, rain: 1.35, fog: 0.0062, autumn: 0.5 },
+  { id: 'fog', name: 'Foggy Jungle', sub: 'Wet tarmac, medium and fast turns', seed: 4127, len: 3300, forest: 0.30, tight: 0.30, dusk: 0, rain: 1.0, fog: 0.0046, autumn: 0.35 },
+  { id: 'moor', name: 'Moor Ridge', sub: 'Open views, crest after crest', seed: 902, len: 4000, forest: -0.22, tight: 0.18, dusk: 0, rain: 0.75, fog: 0.0036, autumn: 0.75 },
+  { id: 'dusk', name: 'Dusk Baarish', sub: 'Light fading, narrow road, tight turns', seed: 7331, len: 3600, forest: 0.45, tight: 0.55, dusk: 1, rain: 1.35, fog: 0.0062, autumn: 0.5 },
 ];
 
 export function buildTrack(st) {
