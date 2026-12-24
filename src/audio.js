@@ -1,9 +1,9 @@
-// 全部即時合成：引擎（四缸點火脈衝）、直齒變速箱嘯叫、胎噪、雨、雨刷、碰撞。
+// All synthesized live: engine, gearbox whine, tyre noise, monsoon rain, wipers, impacts.
 import { clamp, lerp, smooth } from './math.js';
 export function createAudio() {
   let ac = null, n = {}, master, muted = false; const S = { ready: false };
   const noiseBuf = (sec, f) => { const b = ac.createBuffer(1, ac.sampleRate * sec, ac.sampleRate), d = b.getChannelData(0); f(d); return b; };
-  function engineBuf(rpm, load) { // 16 個工作循環，首尾相接
+  function engineBuf(rpm, load) { // 16 working cycles, looped end to end
     const sr = ac.sampleRate, cyc = 120 / rpm, N = Math.round(cyc * 16 * sr), b = ac.createBuffer(1, N, sr), d = b.getChannelData(0), fire = N / 64;
     for (let k = 0; k < 64; k++) { const amp = [1, .84, .95, .78][k % 4] * (1 + (Math.random() - .5) * .16), at = Math.round(k * fire + (Math.random() - .5) * fire * .03); for (let i = 0; i < fire * 5; i++) { const t = i / sr, e = Math.exp(-t * (load ? 95 : 150)); d[(at + i) % N] += amp * e * (Math.sin(6.283 * 118 * t) * .9 + Math.sin(6.283 * 236 * t + .6) * .5 + Math.sin(6.283 * 520 * t) * .28 * load + (Math.random() - .5) * (load ? .75 : .3) * Math.exp(-t * 260)); } }
     let m = 0; for (const x of d) m = Math.max(m, Math.abs(x)); for (let i = 0; i < N; i++) d[i] = Math.tanh(d[i] / m * 1.9) * .7; return b;
@@ -31,8 +31,8 @@ export function createAudio() {
     if (Math.sign(wiperVel) !== wv) { wv = Math.sign(wiperVel); S.shot(260, .09, .10); } if (c.hit > .8) S.shot(420, .4, clamp(c.hit / 9, .15, .9)); if (c.land > 1.2) S.shot(190, .22, clamp(c.land / 7, .1, .6));
   };
   S.mute = m => { muted = m; if (master) master.gain.value = m ? 0 : .8; }; S.pause = p => { if (ac) p ? ac.suspend() : ac.resume(); };
-  // 語音路書（瀏覽器內建語音，沒有中文語音時就只顯示圖示）
-  let voice = null; const pick = () => { if (!window.speechSynthesis) return; const v = speechSynthesis.getVoices(); voice = v.find(x => /zh[-_]TW/i.test(x.lang)) || v.find(x => /^zh/i.test(x.lang)) || null; }; pick(); if (window.speechSynthesis) speechSynthesis.onvoiceschanged = pick;
+  // Voice pace notes (browser speech, Indian English first; icons only if no voice is available)
+  let voice = null; const pick = () => { if (!window.speechSynthesis) return; const v = speechSynthesis.getVoices(); voice = v.find(x => /zh[-_]TW/i.test(x.lang)) || v.find(x => /^(en-IN|hi-IN|en)/i.test(x.lang)) || null; }; pick(); if (window.speechSynthesis) speechSynthesis.onvoiceschanged = pick;
   S.voiceOn = true; S.say = t => { if (!S.voiceOn || muted || !voice) return; const u = new SpeechSynthesisUtterance(t); u.voice = voice; u.lang = voice.lang; u.rate = 1.45; u.volume = 1; if (speechSynthesis.pending) speechSynthesis.cancel(); speechSynthesis.speak(u); }; S.hush = () => window.speechSynthesis && speechSynthesis.cancel();
   return S;
 }
