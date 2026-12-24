@@ -2,7 +2,7 @@
 
 ## RAINY FOREST RALLY FROM THE COCKPIT. WET GLASS, REAL REFLECTIONS, FULL SEND.
 
-**[Play Puffie Rain Rally](https://puffie-rain-rally.vercel.app)**
+**Built by Puffie. [Play Puffie Rain Rally](https://puffie-rain-rally.vercel.app)**
 
 Puffie Rain Rally is an ultra realistic, complex browser rally game seen from inside the car. Race three rain soaked forest stages against the clock while water runs across the windscreen, wipers fight the storm and the cockpit reflects in the wet glass. Every tree, texture, sound and stage is generated in code and rendered in real time with Three.js.
 
@@ -44,8 +44,8 @@ Built with Three.js. Wetness, puddles and rain rings are rendered to a second ta
 
 ## License
 
-Released under the [MIT License](LICENSE). The original LICENSE file and third party notices are preserved in this repository. See [THIRD_PARTY.md](THIRD_PARTY.md) for bundled library notices.
+Released under the [MIT License](LICENSE). The LICENSE file and third party notices stay in place in this edition. See [THIRD_PARTY.md](THIRD_PARTY.md) for bundled library notices.
 
 ---
 
-<sub>Credit: based on the open source Rainline project by ammosu, used under the MIT License. Puffie edition maintained by puffiepratapbeura.</sub>
+<sub>Credit: Rainline by ammosu, MIT License. Puffie edition by puffiepratapbeura.</sub>
